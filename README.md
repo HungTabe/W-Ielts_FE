@@ -1,16 +1,16 @@
-# 🎯 W_IELTS - Smart IELTS Practice Platform
+# 🎯 W_IELTS Frontend - Smart IELTS Practice Platform
 
 <div align="center">
 
-![W_IELTS Logo](https://img.shields.io/badge/W_IELTS-Smart%20IELTS%20Practice-blue?style=for-the-badge&logo=graduation-cap)
+![W_IELTS Frontend Logo](https://img.shields.io/badge/W_IELTS-Frontend%20Web%20App-green?style=for-the-badge&logo=react)
 
-**Intelligent IELTS Practice Platform**
+**Modern React Frontend for IELTS Practice Platform**
 
-[![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)](https://reactjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Prisma](https://img.shields.io/badge/Prisma-3982CE?style=flat&logo=prisma&logoColor=white)](https://www.prisma.io/)
-[![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat&logo=redis&logoColor=white)](https://redis.io/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=flat&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![React Router](https://img.shields.io/badge/React_Router-CA4245?style=flat&logo=react-router&logoColor=white)](https://reactrouter.com/)
 
 </div>
 
@@ -18,123 +18,150 @@
 
 ## 📋 Project Overview
 
-**W_IELTS** is a comprehensive IELTS practice platform designed to support students in their IELTS exam preparation. The system provides complete practice tests with the 3 main skills: Reading, Listening, and Writing.
+**W_IELTS Frontend** is a modern, responsive web application built with React and TypeScript, designed to provide an intuitive and engaging user experience for IELTS practice tests. The frontend seamlessly integrates with the W_IELTS backend API to deliver a comprehensive learning platform.
 
 ### 🎯 Main Objectives
-- **IELTS Practice** with official-style practice tests
-- **User-friendly Interface** similar to real exam experience
-- **Automatic Scoring** for Reading and Listening sections
-- **Easy Test Management** for Administrators
-- **Multi-platform Support** Web and Mobile
+- **Intuitive User Interface** for seamless test-taking experience
+- **Responsive Design** optimized for desktop, tablet, and mobile
+- **Real-time Features** including timers, auto-save, and live updates
+- **Accessibility** following WCAG guidelines
+- **Performance** with fast loading and smooth interactions
 
 ---
 
-## 🏗️ System Architecture
+## 🏗️ Frontend Architecture
 
-### Backend (Next.js + TypeScript)
+### React Application Structure
 ```
-backend/
+frontend/
 ├── src/
-│   ├── app/                 # Next.js App Router
-│   │   ├── api/            # API Routes
-│   │   ├── admin/          # Admin Dashboard
-│   │   └── globals.css     # Global Styles
-│   ├── components/         # React Components
-│   │   ├── ui/             # UI Components
-│   │   ├── test/           # Test Components
-│   │   └── admin/          # Admin Components
-│   ├── lib/                # Utilities & Config
-│   │   ├── db.ts           # Database Connection
-│   │   ├── redis.ts        # Redis Connection
-│   │   └── queue.ts        # Queue Management
-│   ├── types/              # TypeScript Types
-│   ├── utils/              # Helper Functions
-│   └── middleware/         # Next.js Middleware
-├── prisma/                 # Database Schema & Migrations
-├── public/                 # Static Assets
-├── tests/                  # Test Files
-└── docs/                   # Documentation
+│   ├── components/         # Reusable UI Components
+│   │   ├── ui/            # Basic UI components (Button, Input, etc.)
+│   │   ├── layout/        # Layout components (Header, Footer, Sidebar)
+│   │   ├── test/          # Test-specific components
+│   │   │   ├── reading/   # Reading test components
+│   │   │   ├── listening/ # Listening test components
+│   │   │   └── writing/   # Writing test components
+│   │   └── admin/         # Admin dashboard components
+│   ├── pages/             # Page Components
+│   │   ├── auth/          # Authentication pages
+│   │   ├── test/          # Test pages
+│   │   ├── results/       # Results pages
+│   │   └── admin/         # Admin pages
+│   ├── hooks/             # Custom React Hooks
+│   ├── services/          # API Services
+│   ├── store/             # State Management (Zustand/Redux)
+│   ├── utils/             # Utility Functions
+│   ├── types/             # TypeScript Type Definitions
+│   ├── constants/         # Application Constants
+│   └── assets/            # Static Assets
+├── public/                # Public Assets
+├── tests/                 # Test Files
+└── docs/                  # Documentation
 ```
 
-### Database Schema
-- **Users & Authentication**: User management and authentication
-- **Tests & Questions**: Test information and questions
-- **Submissions & Answers**: Student submissions and answers
-- **Admin Management**: Test and system management
-- **Queue & Jobs**: Asynchronous task processing
+### Component Architecture
+- **Atomic Design Pattern**: Atoms → Molecules → Organisms → Templates → Pages
+- **Custom Hooks**: Reusable logic for API calls, state management, and side effects
+- **Context Providers**: Global state management for user authentication and app settings
+- **Error Boundaries**: Graceful error handling and recovery
 
 ---
 
 ## 🚀 Key Features
 
 ### 🔐 Authentication & User Management
-- [x] User registration/login
-- [x] Student profile management
-- [x] User role management (Student, Admin)
-- [x] JWT Authentication with refresh token
+- [x] Login/Register forms with validation
+- [x] Protected routes and role-based access
+- [x] User profile management
+- [x] Password reset functionality
+- [x] Session management with auto-refresh
 
-### 📖 Reading Test (60 minutes)
-- [x] Split-screen interface (Passage + Questions)
-- [x] Question navigation palette
-- [x] Support for Multiple Choice, True/False/Not Given
-- [x] Fill in the blank and Matching Headings
-- [x] Countdown timer and auto-submit
-- [x] Automatic scoring
+### 📖 Reading Test Interface (60 minutes)
+- [x] Split-screen layout (Passage + Questions)
+- [x] Interactive question navigation palette
+- [x] Support for multiple question types:
+  - Multiple Choice (radio buttons)
+  - True/False/Not Given
+  - Fill in the blanks
+  - Matching headings (drag & drop)
+- [x] Real-time countdown timer
+- [x] Auto-save progress
+- [x] Auto-submit on time expiry
 
-### 🎧 Listening Test (~40 minutes)
-- [x] Audio player with single playback
-- [x] All questions displayed on one page
-- [x] Automatic transition to 10-minute review
-- [x] Support for various question types
-- [x] Automatic scoring
+### 🎧 Listening Test Interface (~40 minutes)
+- [x] Custom audio player with single playback
+- [x] All questions displayed on scrollable page
+- [x] Automatic transition to review phase (10 minutes)
+- [x] Audio controls (play, pause, volume)
+- [x] Progress indicator
+- [x] Auto-submit functionality
 
-### ✍️ Writing Test (60 minutes)
-- [x] Separate Task 1 and Task 2 interface
+### ✍️ Writing Test Interface (60 minutes)
+- [x] Dual-panel layout for Task 1 and Task 2
 - [x] Real-time word counter
 - [x] Auto-save functionality
+- [x] Rich text editor with formatting
+- [x] Character and word limits display
 - [x] Shared countdown timer
-- [x] Display submitted essays
 
 ### 👨‍💼 Admin Dashboard
-- [x] Secure admin login
-- [x] Test list management
-- [x] Import new tests (Reading, Listening, Writing)
-- [x] Delete tests
-- [x] View test statistics
+- [x] Secure admin authentication
+- [x] Test management interface
+- [x] Import new tests with rich forms
+- [x] User management
+- [x] Statistics and analytics dashboard
+- [x] File upload for audio and images
 
 ### 📊 Results & Analytics
-- [x] Display Reading/Listening results
-- [x] Store test history
-- [x] Learning progress statistics
-- [x] Export result reports
+- [x] Detailed results display
+- [x] Score breakdown by section
+- [x] Historical performance charts
+- [x] Progress tracking
+- [x] Export results functionality
+
+### 🎨 UI/UX Features
+- [x] Dark/Light theme toggle
+- [x] Responsive design for all devices
+- [x] Accessibility features (ARIA labels, keyboard navigation)
+- [x] Loading states and error handling
+- [x] Toast notifications
+- [x] Confirmation dialogs
 
 ---
 
 ## 🛠️ Tech Stack
 
-### Backend
-- **Framework**: Next.js 14+ (App Router)
-- **Language**: TypeScript
-- **Database**: PostgreSQL
-- **ORM**: Prisma
-- **Cache & Queue**: Redis
-- **Authentication**: NextAuth.js
-- **Validation**: Zod
-- **File Upload**: Next.js API Routes
-- **Testing**: Jest + Testing Library
+### Core Technologies
+- **Framework**: React 18+ with TypeScript
+- **Build Tool**: Vite for fast development and building
+- **Styling**: Tailwind CSS with custom design system
+- **Routing**: React Router v6
+- **State Management**: Zustand (lightweight alternative to Redux)
+- **HTTP Client**: Axios with interceptors
+- **Form Handling**: React Hook Form with Zod validation
 
-### External Services
-- **Audio Storage**: AWS S3 / Cloudinary
-- **File Processing**: Sharp (Image optimization)
-- **Queue Processing**: Bull (Redis-based)
-- **Real-time**: WebSockets (Socket.io)
+### UI Libraries & Components
+- **Component Library**: Radix UI (headless components)
+- **Icons**: Lucide React
+- **Animations**: Framer Motion
+- **Charts**: Recharts
+- **Date/Time**: date-fns
+- **Audio**: Web Audio API with custom player
 
 ### Development Tools
 - **Code Quality**: ESLint + Prettier
-- **Git Hooks**: Husky
-- **Type Checking**: TypeScript
-- **API Testing**: Postman/Thunder Client
-- **Database GUI**: Prisma Studio
+- **Type Checking**: TypeScript strict mode
+- **Testing**: Vitest + React Testing Library
+- **E2E Testing**: Playwright
+- **Bundle Analysis**: Vite Bundle Analyzer
+- **Git Hooks**: Husky + lint-staged
+
+### External Services
+- **Authentication**: JWT with refresh tokens
+- **File Upload**: Direct to backend with progress tracking
+- **Real-time**: WebSocket for live updates
+- **Analytics**: Google Analytics (optional)
 
 ---
 
@@ -142,19 +169,20 @@ backend/
 
 ### System Requirements
 - Node.js 18+
-- PostgreSQL 13+
-- Redis 6+
+- npm or yarn
 - Git
 
 ### 1. Clone repository
 ```bash
-git clone https://github.com/your-org/w-ielts-backend.git
-cd w-ielts-backend
+git clone https://github.com/your-org/w-ielts-frontend.git
+cd w-ielts-frontend
 ```
 
 ### 2. Install dependencies
 ```bash
 npm install
+# or
+yarn install
 ```
 
 ### 3. Environment configuration
@@ -164,107 +192,48 @@ cp .env.example .env.local
 
 Edit the `.env.local` file:
 ```env
-# Database
-DATABASE_URL="postgresql://username:password@localhost:5432/w_ielts_db"
+# API Configuration
+VITE_API_BASE_URL=http://localhost:3000/api
+VITE_WS_URL=ws://localhost:3000
 
-# Redis
-REDIS_URL="redis://localhost:6379"
-
-# NextAuth
-NEXTAUTH_SECRET="your-nextauth-secret"
-NEXTAUTH_URL="http://localhost:3000"
-
-# File Upload
-UPLOAD_MAX_SIZE="10485760" # 10MB
-ALLOWED_AUDIO_TYPES="audio/mpeg,audio/wav"
-
-# Admin
-ADMIN_EMAIL="admin@w-ielts.com"
-ADMIN_PASSWORD="secure-admin-password"
+# Authentication
+VITE_JWT_SECRET=your-jwt-secret
 
 # External Services
-AWS_ACCESS_KEY_ID="your-aws-key"
-AWS_SECRET_ACCESS_KEY="your-aws-secret"
-AWS_BUCKET_NAME="w-ielts-audio"
-AWS_REGION="us-east-1"
+VITE_GOOGLE_ANALYTICS_ID=your-ga-id
 
-# App
-NODE_ENV=development
-PORT=3000
+# App Configuration
+VITE_APP_NAME=W_IELTS
+VITE_APP_VERSION=1.0.0
+VITE_APP_ENV=development
+
+# File Upload
+VITE_MAX_FILE_SIZE=10485760 # 10MB
+VITE_ALLOWED_AUDIO_TYPES=audio/mpeg,audio/wav
 ```
 
-### 4. Setup database
-```bash
-# Generate Prisma client
-npx prisma generate
-
-# Run database migrations
-npx prisma migrate dev
-
-# Seed initial data
-npx prisma db seed
-```
-
-### 5. Run the project
+### 4. Run the development server
 ```bash
 # Development mode
 npm run dev
+# or
+yarn dev
 
-# Production build
+# Build for production
 npm run build
-npm start
+# or
+yarn build
+
+# Preview production build
+npm run preview
+# or
+yarn preview
 ```
 
-### 6. Test the application
-- **Web App**: http://localhost:3000
-- **Admin Dashboard**: http://localhost:3000/admin
-- **API Routes**: http://localhost:3000/api
-- **Database GUI**: `npx prisma studio`
-
----
-
-## 📚 API Documentation
-
-### Authentication Endpoints
-```http
-POST /api/auth/register     # Register new user
-POST /api/auth/login        # User login
-GET  /api/auth/me          # Get profile information
-POST /api/auth/refresh     # Refresh token
-POST /api/auth/logout      # User logout
-```
-
-### Test Management
-```http
-GET    /api/tests          # Get list of tests
-GET    /api/tests/:id      # Get test details
-POST   /api/tests          # Create new test (Admin)
-PUT    /api/tests/:id      # Update test (Admin)
-DELETE /api/tests/:id      # Delete test (Admin)
-```
-
-### Test Taking
-```http
-POST   /api/tests/:id/start    # Start test
-GET    /api/tests/:id/questions # Get test questions
-POST   /api/submissions        # Submit test
-GET    /api/submissions/:id    # Get test results
-```
-
-### Admin Management
-```http
-GET    /api/admin/tests        # Manage tests
-POST   /api/admin/tests/import # Import new test
-GET    /api/admin/statistics   # System statistics
-GET    /api/admin/users        # Manage users
-```
-
-### File Upload
-```http
-POST   /api/upload/audio       # Upload audio file
-POST   /api/upload/image       # Upload image
-DELETE /api/upload/:id         # Delete file
-```
+### 5. Test the application
+- **Development Server**: http://localhost:5173
+- **Production Preview**: http://localhost:4173
+- **Storybook**: `npm run storybook` (if configured)
 
 ---
 
@@ -274,15 +243,23 @@ DELETE /api/upload/:id         # Delete file
 ```bash
 # Run all tests
 npm test
+# or
+yarn test
 
 # Run tests with watch mode
 npm run test:watch
+# or
+yarn test:watch
 
 # Run tests with coverage
 npm run test:coverage
+# or
+yarn test:coverage
 
 # Run E2E tests
 npm run test:e2e
+# or
+yarn test:e2e
 ```
 
 ### Test structure
@@ -291,83 +268,86 @@ tests/
 ├── __mocks__/           # Mock files
 ├── components/          # Component tests
 ├── pages/              # Page tests
-├── api/                # API route tests
-├── utils/              # Utility tests
+├── hooks/              # Custom hook tests
+├── services/           # API service tests
+├── utils/              # Utility function tests
+├── e2e/                # End-to-end tests
 └── setup.ts            # Test setup
 ```
 
 ---
 
-## 📈 Performance & Monitoring
+## 📈 Performance & Optimization
 
-### Metrics
-- **Page Load Time**: < 2 seconds
-- **API Response Time**: < 500ms
-- **Database Query Time**: < 200ms
-- **Memory Usage**: < 512MB
-- **Audio Streaming**: < 1 second buffer
+### Performance Metrics
+- **First Contentful Paint**: < 1.5s
+- **Largest Contentful Paint**: < 2.5s
+- **Cumulative Layout Shift**: < 0.1
+- **First Input Delay**: < 100ms
+- **Bundle Size**: < 500KB (gzipped)
+
+### Optimization Strategies
+- **Code Splitting**: Route-based and component-based splitting
+- **Lazy Loading**: Dynamic imports for heavy components
+- **Image Optimization**: WebP format with fallbacks
+- **Caching**: Service worker for offline functionality
+- **Tree Shaking**: Remove unused code
+- **Bundle Analysis**: Regular bundle size monitoring
 
 ### Monitoring
-- **Health Check**: `/api/health` endpoint
-- **Logging**: Built-in Next.js logging
-- **Error Tracking**: Error boundaries
 - **Performance**: Web Vitals monitoring
+- **Error Tracking**: Error boundaries with logging
+- **Analytics**: User interaction tracking
+- **Bundle Analysis**: Regular size monitoring
 
 ---
 
 ## 🔒 Security
 
-### Authentication & Authorization
-- NextAuth.js với JWT tokens
-- Password hashing với bcrypt
-- Role-based access control (RBAC)
-- Rate limiting cho API endpoints
+### Frontend Security
+- **Input Validation**: Client-side validation with Zod
+- **XSS Protection**: Sanitized user inputs
+- **CSRF Protection**: Token-based protection
+- **Secure Headers**: Content Security Policy
+- **Environment Variables**: Secure handling of sensitive data
 
-### Data Protection
-- Input validation với Zod
-- SQL injection prevention (Prisma ORM)
-- XSS protection
-- CSRF protection
-- Secure file upload
-
-### API Security
-- Request validation
-- Error handling không leak thông tin
-- Secure headers
-- HTTPS enforcement
+### Authentication Security
+- **JWT Handling**: Secure token storage and refresh
+- **Route Protection**: Private route guards
+- **Session Management**: Automatic logout on expiry
+- **Role-based Access**: Component-level access control
 
 ---
 
 ## 🚀 Deployment
 
 ### Production Environment
-- **Platform**: Vercel / Railway / DigitalOcean
-- **Database**: PostgreSQL (managed service)
-- **Redis**: Redis Cloud / Upstash
-- **File Storage**: AWS S3 / Cloudinary
-- **CDN**: Vercel Edge Network
+- **Platform**: Vercel / Netlify / AWS S3 + CloudFront
+- **CDN**: Global content delivery
+- **Domain**: Custom domain with SSL
+- **Monitoring**: Error tracking and analytics
 
 ### Environment Variables
 ```env
-NODE_ENV=production
-DATABASE_URL=postgresql://...
-REDIS_URL=redis://...
-NEXTAUTH_SECRET=...
-NEXTAUTH_URL=https://...
-AWS_ACCESS_KEY_ID=...
-AWS_SECRET_ACCESS_KEY=...
+VITE_API_BASE_URL=https://api.w-ielts.com
+VITE_WS_URL=wss://api.w-ielts.com
+VITE_APP_ENV=production
+VITE_GOOGLE_ANALYTICS_ID=GA_MEASUREMENT_ID
 ```
 
 ### Build & Deploy
 ```bash
-# Build production
+# Build for production
 npm run build
 
 # Deploy to Vercel
 vercel --prod
 
-# Deploy to Railway
-railway deploy
+# Deploy to Netlify
+netlify deploy --prod
+
+# Deploy to AWS S3
+aws s3 sync dist/ s3://your-bucket-name --delete
 ```
 
 ---
@@ -376,109 +356,131 @@ railway deploy
 
 ### Development Workflow
 1. Fork repository
-2. Tạo feature branch: `git checkout -b feature/amazing-feature`
+2. Create feature branch: `git checkout -b feature/amazing-feature`
 3. Commit changes: `git commit -m 'Add amazing feature'`
 4. Push to branch: `git push origin feature/amazing-feature`
-5. Tạo Pull Request
+5. Create Pull Request
 
 ### Code Standards
 - **TypeScript**: Strict mode enabled
-- **ESLint**: Next.js configuration
+- **ESLint**: React + TypeScript configuration
 - **Prettier**: Code formatting
 - **Conventional Commits**: Commit message format
 - **Test Coverage**: Minimum 80%
+
+### Component Guidelines
+- **Atomic Design**: Follow atomic design principles
+- **Props Interface**: Define clear TypeScript interfaces
+- **Documentation**: JSDoc comments for complex components
+- **Accessibility**: ARIA labels and keyboard navigation
+- **Responsive**: Mobile-first design approach
 
 ---
 
 ## 📄 License
 
-Dự án này được phát hành dưới [MIT License](LICENSE).
+This project is licensed under the [MIT License](LICENSE).
 
 ---
 
 ## 👥 Team
 
-- **Full-stack Developer**: [Your Name]
-- **Database Design**: Prisma + PostgreSQL
-- **UI/UX Design**: Tailwind CSS
-- **DevOps**: Vercel/Railway
+- **Frontend Developer**: [Your Name]
+- **UI/UX Designer**: [Designer Name]
+- **QA Engineer**: [QA Name]
+- **DevOps**: [DevOps Name]
 
 ---
 
 ## 📞 Support & Contact
 
-- **Email**: support@w-ielts.com
-- **Documentation**: [API Docs](http://localhost:3000/api-docs)
-- **Issues**: [GitHub Issues](https://github.com/your-org/w-ielts-backend/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/your-org/w-ielts-backend/discussions)
+- **Email**: frontend@w-ielts.com
+- **Documentation**: [Component Storybook](http://localhost:6006)
+- **Issues**: [GitHub Issues](https://github.com/your-org/w-ielts-frontend/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/your-org/w-ielts-frontend/discussions)
 
 ---
 
 ## 🎯 Roadmap
 
 ### Phase 1 (Current - Week 1)
-- [x] Project setup and database design
-- [x] Authentication system
-- [x] Basic API structure
-- [x] Admin dashboard foundation
+- [x] Project setup and basic structure
+- [x] Authentication components
+- [x] Basic routing and navigation
+- [x] Design system foundation
 
 ### Phase 2 (Week 2)
 - [ ] Reading test interface
-- [ ] Question management system
-- [ ] Auto-grading for Reading
+- [ ] Question navigation system
+- [ ] Timer and auto-save functionality
 - [ ] Mobile responsive design
 
 ### Phase 3 (Week 3)
 - [ ] Listening test with audio player
 - [ ] Writing test interface
-- [ ] Admin import functionality
+- [ ] Admin dashboard
 - [ ] Results and analytics
 
 ### Phase 4 (Week 4)
 - [ ] Performance optimization
 - [ ] Testing and bug fixes
+- [ ] Accessibility improvements
 - [ ] Production deployment
-- [ ] Documentation completion
 
 ### Future Enhancements
-- [ ] Speaking test simulation
-- [ ] AI-powered writing feedback
-- [ ] Advanced analytics
+- [ ] Progressive Web App (PWA)
+- [ ] Offline functionality
+- [ ] Advanced analytics dashboard
 - [ ] Multi-language support
-- [ ] Mobile app (React Native)
+- [ ] Voice recognition for speaking tests
 
 ---
 
-## 📊 Database Schema
+## 📊 Component Library
 
-### Core Tables
-```sql
--- Users
-users (id, email, password, role, created_at, updated_at)
+### UI Components
+```typescript
+// Basic Components
+Button, Input, Select, Checkbox, Radio, Switch
+Modal, Dialog, Toast, Tooltip, Popover
+Card, Badge, Avatar, Progress, Spinner
 
--- Tests
-tests (id, title, description, type, duration, created_at, updated_at)
+// Layout Components
+Container, Grid, Flex, Stack, Divider
+Header, Footer, Sidebar, Navigation
 
--- Questions
-questions (id, test_id, section, question_type, content, options, correct_answer)
+// Form Components
+Form, Field, Validation, ErrorMessage
+FileUpload, DatePicker, TimePicker
 
--- Submissions
-submissions (id, user_id, test_id, answers, score, completed_at)
+// Test Components
+QuestionPalette, Timer, AudioPlayer
+TextEditor, WordCounter, ProgressBar
+```
 
--- Admin Logs
-admin_logs (id, admin_id, action, details, created_at)
+### Custom Hooks
+```typescript
+// API Hooks
+useApi, useAuth, useTests, useSubmissions
+
+// UI Hooks
+useTheme, useLocalStorage, useDebounce
+useTimer, useAudio, useAutoSave
+
+// Utility Hooks
+useForm, useValidation, usePagination
 ```
 
 ---
 
 <div align="center">
 
-**🎯 W_IELTS - Smart IELTS Practice Platform**
+**🎯 W_IELTS Frontend - Smart IELTS Practice Platform**
 
-*Empowering students with intelligent IELTS preparation*
+*Building the future of IELTS preparation with modern web technologies*
 
-[![Made with ❤️](https://img.shields.io/badge/Made%20with-❤️-red?style=flat)](https://github.com/your-org/w-ielts-backend)
-[![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![Made with ❤️](https://img.shields.io/badge/Made%20with-❤️-red?style=flat)](https://github.com/your-org/w-ielts-frontend)
+[![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)](https://reactjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
 </div>
