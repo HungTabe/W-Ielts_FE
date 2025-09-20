@@ -2,15 +2,15 @@
 
 <div align="center">
 
-![W_IELTS Frontend Logo](https://img.shields.io/badge/W_IELTS-Frontend%20Web%20App-green?style=for-the-badge&logo=react)
+![W_IELTS Frontend Logo](https://img.shields.io/badge/W_IELTS-Frontend%20Web%20App-green?style=for-the-badge&logo=next.js)
 
-**Modern React Frontend for IELTS Practice Platform**
+**Modern Next.js Frontend for IELTS Practice Platform**
 
-[![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)](https://reactjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![React Router](https://img.shields.io/badge/React_Router-CA4245?style=flat&logo=react-router&logoColor=white)](https://reactrouter.com/)
+[![Prisma](https://img.shields.io/badge/Prisma-3982CE?style=flat&logo=prisma&logoColor=white)](https://www.prisma.io/)
+[![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat&logo=redis&logoColor=white)](https://redis.io/)
 
 </div>
 
@@ -18,7 +18,7 @@
 
 ## 📋 Project Overview
 
-**W_IELTS Frontend** is a modern, responsive web application built with React and TypeScript, designed to provide an intuitive and engaging user experience for IELTS practice tests. The frontend seamlessly integrates with the W_IELTS backend API to deliver a comprehensive learning platform.
+**W_IELTS Frontend** is a modern, responsive web application built with Next.js and TypeScript, designed to provide an intuitive and engaging user experience for IELTS practice tests. The frontend seamlessly integrates with the W_IELTS backend API to deliver a comprehensive learning platform.
 
 ### 🎯 Main Objectives
 - **Intuitive User Interface** for seamless test-taking experience
@@ -31,11 +31,19 @@
 
 ## 🏗️ Frontend Architecture
 
-### React Application Structure
+### Next.js Application Structure
 ```
 frontend/
 ├── src/
-│   ├── components/         # Reusable UI Components
+│   ├── app/               # Next.js App Router
+│   │   ├── (auth)/        # Auth route group
+│   │   ├── (dashboard)/   # Dashboard route group
+│   │   ├── test/          # Test pages
+│   │   ├── admin/         # Admin pages
+│   │   ├── api/           # API Routes (if needed)
+│   │   ├── globals.css    # Global styles
+│   │   └── layout.tsx     # Root layout
+│   ├── components/        # Reusable UI Components
 │   │   ├── ui/            # Basic UI components (Button, Input, etc.)
 │   │   ├── layout/        # Layout components (Header, Footer, Sidebar)
 │   │   ├── test/          # Test-specific components
@@ -43,27 +51,25 @@ frontend/
 │   │   │   ├── listening/ # Listening test components
 │   │   │   └── writing/   # Writing test components
 │   │   └── admin/         # Admin dashboard components
-│   ├── pages/             # Page Components
-│   │   ├── auth/          # Authentication pages
-│   │   ├── test/          # Test pages
-│   │   ├── results/       # Results pages
-│   │   └── admin/         # Admin pages
 │   ├── hooks/             # Custom React Hooks
-│   ├── services/          # API Services
-│   ├── store/             # State Management (Zustand/Redux)
-│   ├── utils/             # Utility Functions
+│   ├── lib/               # Utilities & Config
+│   │   ├── api.ts         # API client
+│   │   ├── auth.ts        # Authentication
+│   │   └── utils.ts       # Utility functions
+│   ├── store/             # State Management (Zustand)
 │   ├── types/             # TypeScript Type Definitions
-│   ├── constants/         # Application Constants
-│   └── assets/            # Static Assets
+│   └── constants/         # Application Constants
 ├── public/                # Public Assets
 ├── tests/                 # Test Files
 └── docs/                  # Documentation
 ```
 
 ### Component Architecture
+- **Next.js App Router**: File-based routing with layouts and route groups
 - **Atomic Design Pattern**: Atoms → Molecules → Organisms → Templates → Pages
 - **Custom Hooks**: Reusable logic for API calls, state management, and side effects
-- **Context Providers**: Global state management for user authentication and app settings
+- **Server Components**: Optimized server-side rendering for better performance
+- **Client Components**: Interactive components with "use client" directive
 - **Error Boundaries**: Graceful error handling and recovery
 
 ---
@@ -133,13 +139,14 @@ frontend/
 ## 🛠️ Tech Stack
 
 ### Core Technologies
-- **Framework**: React 18+ with TypeScript
-- **Build Tool**: Vite for fast development and building
+- **Framework**: Next.js 14+ with TypeScript
 - **Styling**: Tailwind CSS with custom design system
-- **Routing**: React Router v6
+- **Routing**: Next.js App Router (file-based routing)
 - **State Management**: Zustand (lightweight alternative to Redux)
-- **HTTP Client**: Axios with interceptors
+- **HTTP Client**: Built-in fetch with custom API client
 - **Form Handling**: React Hook Form with Zod validation
+- **Database**: Prisma ORM with PostgreSQL
+- **Cache & Queue**: Redis for caching and background jobs
 
 ### UI Libraries & Components
 - **Component Library**: Radix UI (headless components)
@@ -152,16 +159,19 @@ frontend/
 ### Development Tools
 - **Code Quality**: ESLint + Prettier
 - **Type Checking**: TypeScript strict mode
-- **Testing**: Vitest + React Testing Library
+- **Testing**: Jest + React Testing Library
 - **E2E Testing**: Playwright
-- **Bundle Analysis**: Vite Bundle Analyzer
+- **Bundle Analysis**: Next.js Bundle Analyzer
 - **Git Hooks**: Husky + lint-staged
+- **Database GUI**: Prisma Studio
 
 ### External Services
-- **Authentication**: JWT with refresh tokens
-- **File Upload**: Direct to backend with progress tracking
+- **Authentication**: NextAuth.js with JWT tokens
+- **File Upload**: Next.js API routes with progress tracking
 - **Real-time**: WebSocket for live updates
 - **Analytics**: Google Analytics (optional)
+- **Audio Storage**: AWS S3 / Cloudinary
+- **Queue Processing**: Bull (Redis-based)
 
 ---
 
@@ -192,27 +202,46 @@ cp .env.example .env.local
 
 Edit the `.env.local` file:
 ```env
-# API Configuration
-VITE_API_BASE_URL=http://localhost:3000/api
-VITE_WS_URL=ws://localhost:3000
+# Database
+DATABASE_URL="postgresql://username:password@localhost:5432/w_ielts_db"
 
-# Authentication
-VITE_JWT_SECRET=your-jwt-secret
+# Redis
+REDIS_URL="redis://localhost:6379"
+
+# NextAuth
+NEXTAUTH_SECRET="your-nextauth-secret"
+NEXTAUTH_URL="http://localhost:3000"
+
+# API Configuration
+NEXT_PUBLIC_API_BASE_URL=http://localhost:3000/api
+NEXT_PUBLIC_WS_URL=ws://localhost:3000
 
 # External Services
-VITE_GOOGLE_ANALYTICS_ID=your-ga-id
-
-# App Configuration
-VITE_APP_NAME=W_IELTS
-VITE_APP_VERSION=1.0.0
-VITE_APP_ENV=development
+NEXT_PUBLIC_GOOGLE_ANALYTICS_ID=your-ga-id
 
 # File Upload
-VITE_MAX_FILE_SIZE=10485760 # 10MB
-VITE_ALLOWED_AUDIO_TYPES=audio/mpeg,audio/wav
+UPLOAD_MAX_SIZE="10485760" # 10MB
+ALLOWED_AUDIO_TYPES="audio/mpeg,audio/wav"
+
+# App Configuration
+NEXT_PUBLIC_APP_NAME=W_IELTS
+NEXT_PUBLIC_APP_VERSION=1.0.0
+NODE_ENV=development
 ```
 
-### 4. Run the development server
+### 4. Setup database
+```bash
+# Generate Prisma client
+npx prisma generate
+
+# Run database migrations
+npx prisma migrate dev
+
+# Seed initial data
+npx prisma db seed
+```
+
+### 5. Run the development server
 ```bash
 # Development mode
 npm run dev
@@ -224,15 +253,16 @@ npm run build
 # or
 yarn build
 
-# Preview production build
-npm run preview
+# Start production server
+npm start
 # or
-yarn preview
+yarn start
 ```
 
-### 5. Test the application
-- **Development Server**: http://localhost:5173
-- **Production Preview**: http://localhost:4173
+### 6. Test the application
+- **Development Server**: http://localhost:3000
+- **Production Server**: http://localhost:3000
+- **Database GUI**: `npx prisma studio`
 - **Storybook**: `npm run storybook` (if configured)
 
 ---
@@ -260,6 +290,11 @@ yarn test:coverage
 npm run test:e2e
 # or
 yarn test:e2e
+
+# Run database tests
+npm run test:db
+# or
+yarn test:db
 ```
 
 ### Test structure
@@ -329,10 +364,14 @@ tests/
 
 ### Environment Variables
 ```env
-VITE_API_BASE_URL=https://api.w-ielts.com
-VITE_WS_URL=wss://api.w-ielts.com
-VITE_APP_ENV=production
-VITE_GOOGLE_ANALYTICS_ID=GA_MEASUREMENT_ID
+NODE_ENV=production
+DATABASE_URL=postgresql://...
+REDIS_URL=redis://...
+NEXTAUTH_SECRET=...
+NEXTAUTH_URL=https://...
+NEXT_PUBLIC_API_BASE_URL=https://api.w-ielts.com
+NEXT_PUBLIC_WS_URL=wss://api.w-ielts.com
+NEXT_PUBLIC_GOOGLE_ANALYTICS_ID=GA_MEASUREMENT_ID
 ```
 
 ### Build & Deploy
@@ -343,11 +382,11 @@ npm run build
 # Deploy to Vercel
 vercel --prod
 
-# Deploy to Netlify
-netlify deploy --prod
+# Deploy to Railway
+railway deploy
 
-# Deploy to AWS S3
-aws s3 sync dist/ s3://your-bucket-name --delete
+# Deploy to DigitalOcean
+npm run deploy:do
 ```
 
 ---
@@ -480,7 +519,7 @@ useForm, useValidation, usePagination
 *Building the future of IELTS preparation with modern web technologies*
 
 [![Made with ❤️](https://img.shields.io/badge/Made%20with-❤️-red?style=flat)](https://github.com/your-org/w-ielts-frontend)
-[![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)](https://reactjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
 </div>
